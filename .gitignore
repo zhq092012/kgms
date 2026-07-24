@@ -10,3 +10,4 @@ auto-*.d.ts
 .history
 pnpm-lock.yaml
 yarn-lock.yaml
+components.d.ts
