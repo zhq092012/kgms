@@ -1,0 +1,247 @@
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: app-atlas
+  namespace: kgms
+  uid: eda8a6b5-d607-4145-9750-e3dbbb1ea778
+  generation: 12
+  creationTimestamp: '2025-11-19T08:20:06Z'
+  annotations:
+    deployment.kubernetes.io/revision: '12'
+    kubectl.kubernetes.io/last-applied-configuration: >
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"app-atlas","namespace":"kgms"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"app-atlas"}},"strategy":{"type":"RollingUpdate"},"template":{"metadata":{"labels":{"app":"app-atlas"}},"spec":{"containers":[{"env":[{"name":"BITNAMI_DEBUG","value":"true"}],"image":"192.168.100.13/kgms/atlas-app:1.0.26","imagePullPolicy":"IfNotPresent","name":"app-atlas","ports":[{"containerPort":80,"name":"http"}],"resources":{"limits":{"cpu":"2000m","memory":"4Gi"},"requests":{"cpu":"1000m","memory":"2Gi"}},"volumeMounts":[{"mountPath":"/etc/nginx/conf.d","name":"atlas-vol","subPath":"config"},{"mountPath":"/etc/log/nginx","name":"atlas-vol","subPath":"logs"},{"mountPath":"/var/www/html/dist/images","name":"media-vol"}]}],"volumes":[{"name":"atlas-vol","persistentVolumeClaim":{"claimName":"app-atlas-pvc"}},{"name":"media-vol","persistentVolumeClaim":{"claimName":"atlas-media-pvc"}}]}}}}
+  managedFields:
+    - manager: kubectl-client-side-apply
+      operation: Update
+      apiVersion: apps/v1
+      time: '2025-11-19T08:20:06Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            .: {}
+            f:kubectl.kubernetes.io/last-applied-configuration: {}
+        f:spec:
+          f:progressDeadlineSeconds: {}
+          f:replicas: {}
+          f:revisionHistoryLimit: {}
+          f:selector: {}
+          f:strategy:
+            f:rollingUpdate:
+              .: {}
+              f:maxSurge: {}
+              f:maxUnavailable: {}
+            f:type: {}
+          f:template:
+            f:metadata:
+              f:labels:
+                .: {}
+                f:app: {}
+            f:spec:
+              f:containers:
+                k:{"name":"app-atlas"}:
+                  .: {}
+                  f:env:
+                    .: {}
+                    k:{"name":"BITNAMI_DEBUG"}:
+                      .: {}
+                      f:name: {}
+                      f:value: {}
+                  f:imagePullPolicy: {}
+                  f:name: {}
+                  f:ports:
+                    .: {}
+                    k:{"containerPort":80,"protocol":"TCP"}:
+                      .: {}
+                      f:containerPort: {}
+                      f:name: {}
+                      f:protocol: {}
+                  f:resources:
+                    .: {}
+                    f:limits:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                    f:requests:
+                      .: {}
+                      f:cpu: {}
+                      f:memory: {}
+                  f:terminationMessagePath: {}
+                  f:terminationMessagePolicy: {}
+                  f:volumeMounts:
+                    .: {}
+                    k:{"mountPath":"/etc/log/nginx"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:subPath: {}
+                    k:{"mountPath":"/etc/nginx/conf.d"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+                      f:subPath: {}
+                    k:{"mountPath":"/var/www/html/dist/images"}:
+                      .: {}
+                      f:mountPath: {}
+                      f:name: {}
+              f:dnsPolicy: {}
+              f:restartPolicy: {}
+              f:schedulerName: {}
+              f:securityContext: {}
+              f:terminationGracePeriodSeconds: {}
+              f:volumes:
+                .: {}
+                k:{"name":"atlas-vol"}:
+                  .: {}
+                  f:name: {}
+                  f:persistentVolumeClaim:
+                    .: {}
+                    f:claimName: {}
+                k:{"name":"media-vol"}:
+                  .: {}
+                  f:name: {}
+                  f:persistentVolumeClaim:
+                    .: {}
+                    f:claimName: {}
+    - manager: Go-http-client
+      operation: Update
+      apiVersion: apps/v1
+      time: '2025-12-18T06:26:15Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:spec:
+          f:template:
+            f:spec:
+              f:affinity: {}
+              f:containers:
+                k:{"name":"app-atlas"}:
+                  f:image: {}
+                  f:securityContext:
+                    .: {}
+                    f:capabilities: {}
+                    f:seLinuxOptions: {}
+              f:dnsConfig: {}
+              f:securityContext:
+                f:seLinuxOptions: {}
+    - manager: kube-controller-manager
+      operation: Update
+      apiVersion: apps/v1
+      time: '2025-12-18T06:26:17Z'
+      fieldsType: FieldsV1
+      fieldsV1:
+        f:metadata:
+          f:annotations:
+            f:deployment.kubernetes.io/revision: {}
+        f:status:
+          f:availableReplicas: {}
+          f:conditions:
+            .: {}
+            k:{"type":"Available"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+            k:{"type":"Progressing"}:
+              .: {}
+              f:lastTransitionTime: {}
+              f:lastUpdateTime: {}
+              f:message: {}
+              f:reason: {}
+              f:status: {}
+              f:type: {}
+          f:observedGeneration: {}
+          f:readyReplicas: {}
+          f:replicas: {}
+          f:unavailableReplicas: {}
+          f:updatedReplicas: {}
+      subresource: status
+  labels: {}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: app-atlas
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: app-atlas
+    spec:
+      volumes:
+        - name: atlas-vol
+          persistentVolumeClaim:
+            claimName: app-atlas-pvc
+        - name: media-vol
+          persistentVolumeClaim:
+            claimName: atlas-media-pvc
+      containers:
+        - name: app-atlas
+          image: 192.168.100.13/kgms/atlas-app:1.0.46
+          ports:
+            - name: http
+              protocol: TCP
+              containerPort: 80
+          env:
+            - name: BITNAMI_DEBUG
+              value: 'true'
+          resources:
+            requests:
+              memory: 2048Mi
+              cpu: 1000m
+            limits:
+              memory: 4096Mi
+              cpu: 2000m
+          volumeMounts:
+            - name: atlas-vol
+              mountPath: /etc/nginx/conf.d
+              subPath: config
+            - name: atlas-vol
+              mountPath: /etc/log/nginx
+              subPath: logs
+            - name: media-vol
+              mountPath: /var/www/html/dist/images
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            capabilities: {}
+            seLinuxOptions: {}
+          tty: false
+      restartPolicy: Always
+      terminationGracePeriodSeconds: 30
+      dnsPolicy: ClusterFirst
+      securityContext:
+        seLinuxOptions: {}
+      affinity: {}
+      schedulerName: default-scheduler
+      dnsConfig: {}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 25%
+      maxSurge: 25%
+  revisionHistoryLimit: 10
+  progressDeadlineSeconds: 600
+status:
+  observedGeneration: 12
+  replicas: 2
+  updatedReplicas: 1
+  readyReplicas: 1
+  availableReplicas: 1
+  unavailableReplicas: 1
+  conditions:
+    - type: Available
+      status: 'True'
+      lastUpdateTime: '2025-11-19T08:20:18Z'
+      lastTransitionTime: '2025-11-19T08:20:18Z'
+      reason: MinimumReplicasAvailable
+      message: Deployment has minimum availability.
+    - type: Progressing
+      status: 'True'
+      lastUpdateTime: '2025-12-18T06:26:17Z'
+      lastTransitionTime: '2025-11-19T08:20:06Z'
+      reason: ReplicaSetUpdated
+      message: ReplicaSet "app-atlas-7b7f64b64b" is progressing.
