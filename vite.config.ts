@@ -64,17 +64,17 @@ export default defineConfig(({ mode }) => {
           rewrite: (path) => path.replace(/^\/material/, ''),
         },
         // Java本地
-        // '/api': {
-        //   target: 'http://192.168.52.72:34125/',
-        //   changeOrigin: true,
-        //   rewrite: (path) => path.replace(/^\/api/, ''),
-        // },
-        // Python本地
-        '/pythonApi': {
-          target: 'http://192.168.54.61:5000',
+        '/api': {
+          target: 'http://192.168.43.72:34125/',
           changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/pythonApi/, ''),
+          rewrite: (path) => path.replace(/^\/api/, ''),
         },
+        // Python本地
+        // '/pythonApi': {
+        //   target: 'http://192.168.54.61:5000',
+        //   changeOrigin: true,
+        //   rewrite: (path) => path.replace(/^\/pythonApi/, ''),
+        // },
         // 融合候选
         '/blendApi': {
           target: 'http://192.168.54.148:8003',
@@ -106,18 +106,18 @@ export default defineConfig(({ mode }) => {
           rewrite: (path) => path.replace(/^\/dndx/, ''),
         },
         //Java线上
-        '/api': {
-          target: 'http://192.168.100.12:32145',
-          changeOrigin: true,
-          rewrite: (path) => path.replace(/^\/api/, ''),
-        },
+        // '/api': {
+        //   target: 'http://192.168.100.12:32145',
+        //   changeOrigin: true,
+        //   rewrite: (path) => path.replace(/^\/api/, ''),
+        // },
 
         //Python 线上
-        // '/pythonApi': {
-        //   target: 'http://192.168.100.12:32146',
-        //   changeOrigin: true,
-        //   rewrite: (path) => path.replace(/^\/pythonApi/, ''),
-        // },
+        '/pythonApi': {
+          target: 'http://192.168.100.12:32146',
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/pythonApi/, ''),
+        },
       },
     },
     build: {
